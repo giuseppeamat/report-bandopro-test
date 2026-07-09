@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il tuo report personalizzato - BandoPro</title>
+  <style>
+    :root {
+      --bp-bg: #f8f5f1;
+      --bp-card: #ffffff;
+      --bp-text: #1f2937;
+      --bp-title: #111827;
+      --bp-muted: #4b5563;
+      --bp-border: #e5e7eb;
+      --bp-orange: #ea580c;
+      --bp-orange-dark: #9a3412;
+      --bp-orange-soft: #fff7ed;
+      --bp-orange-border: #fdba74;
+      --bp-badge: #ffedd5;
+      --bp-dark: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bp-bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--bp-text);
+    }
+    .report-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .report-hero,
+    .report-card,
+    .report-card-highlight,
+    .report-cta {
+      background: var(--bp-card);
+      border: 1px solid var(--bp-border);
+      border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(17, 24, 39, 0.06);
+      padding: 34px;
+      margin-bottom: 24px;
+    }
+    .report-hero {
+      padding: 42px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--bp-orange-soft) 100%);
+    }
+    .report-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bp-badge);
+      color: #c2410c;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .report-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--bp-title);
+    }
+    .report-hero p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--bp-muted);
+    }
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .report-meta-item {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .report-meta-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--bp-orange-dark);
+      margin-bottom: 6px;
+    }
+    .report-meta-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bp-title);
+    }
+    .report-score {
+      color: var(--bp-orange);
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .report-section-title {
+      margin: 0 0 16px;
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--bp-title);
+      letter-spacing: -0.02em;
+    }
+    .report-card p,
+    .report-card-highlight p,
+    .report-cta p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #374151;
+    }
+    .report-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+    .report-list li {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid var(--bp-border);
+      line-height: 1.6;
+    }
+    .report-list strong {
+      display: block;
+      color: var(--bp-title);
+      margin-bottom: 5px;
+    }
+    .report-card-highlight {
+      background: var(--bp-orange-soft);
+      border: 1px solid var(--bp-orange-border);
+    }
+    .report-card-highlight .report-section-title { color: var(--bp-orange-dark); }
+    .report-cta {
+      text-align: center;
+      background: var(--bp-dark);
+      color: #ffffff;
+    }
+    .report-cta .report-section-title { color: #ffffff; }
+    .report-cta p { color: #d1d5db; }
+    .report-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 24px 0 18px;
+    }
+    .report-button-primary,
+    .report-button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .report-button-primary {
+      background: var(--bp-orange);
+      color: #ffffff;
+    }
+    .report-button-secondary {
+      background: #ffffff;
+      color: var(--bp-dark);
+    }
+    .report-small-note {
+      font-size: 14px !important;
+      line-height: 1.55 !important;
+    }
+    @media (max-width: 720px) {
+      .report-container { padding: 28px 14px; }
+      .report-hero,
+      .report-card,
+      .report-card-highlight,
+      .report-cta {
+        padding: 24px;
+        border-radius: 16px;
+      }
+      .report-meta { grid-template-columns: 1fr; }
+      .report-section-title { font-size: 22px; }
+      .report-buttons { flex-direction: column; }
+      .report-button-primary,
+      .report-button-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="report-container">
+    <section class="report-hero">
+      <div class="report-badge">Radar Operativo BandoPro</div>
+      <h1>Il tuo report personalizzato</h1>
+      <p>Analisi sulla scalabilità della gestione dei bandi nel tuo studio.</p>
+      <div class="report-meta">
+        <div class="report-meta-item"><span class="report-meta-label">Preparato per</span><span class="report-meta-value">test test — Test</span></div>
+        <div class="report-meta-item"><span class="report-meta-label">Profilo</span><span class="report-meta-value">Metodo artigianale con controllo fragile</span></div>
+        <div class="report-meta-item"><span class="report-meta-label">Punteggio complessivo</span><span class="report-score">13/100</span></div>
+        <div class="report-meta-item"><span class="report-meta-label">Area prioritaria</span><span class="report-meta-value">Controllo delle scadenze</span></div>
+      </div>
+    </section>
+
+    <section class="report-card">
+      <h2 class="report-section-title">Sintesi del risultato</h2>
+      <p>Il profilo emerso è <strong>Metodo artigianale con controllo fragile</strong>. Questo indica che il tuo studio gestisce già un volume importante di pratiche, ma con un sistema operativo che sembra molto esposto a dispersione, controlli manuali e dipendenza dall’attenzione delle persone.</p>
+      <p>Il punteggio complessivo di <strong>13/100</strong> segnala una scalabilità molto limitata. Le aree più critiche sono <strong>Strumenti</strong>, <strong>Scadenze</strong> e <strong>Scalabilità</strong>, tutte pari a 0/100, mentre l’organizzazione documentale risulta fortemente fragile con un punteggio di 10/100.</p>
+      <p>La combinazione tra Excel, email, cartelle condivise, cloud generici e servizi di trasferimento file rende il lavoro molto frammentato. In questo scenario, ogni nuova pratica può aumentare il numero di passaggi da controllare, aggiornare e ricostruire.</p>
+      <p>Il rischio principale non è la mancanza di competenza, ma l’assenza di un sistema unico capace di collegare pratiche, documenti, scadenze, comunicazioni e responsabilità.</p>
+    </section>
+
+    <section class="report-card">
+      <h2 class="report-section-title">Cosa funziona oggi</h2>
+      <ul class="report-list">
+        <li><strong>Il volume operativo è già significativo</strong>Gestire tra 500 e 1000 pratiche annue indica che lo studio ha già esperienza, domanda di mercato e capacità operativa. Il punto non è partire da zero, ma rendere il metodo più stabile e meno dipendente da controlli manuali.</li>
+        <li><strong>C’è consapevolezza dei problemi principali</strong>Le risposte individuano con chiarezza le aree più delicate: documenti, versioni corrette, scadenze, integrazioni e passaggi di dati tra strumenti diversi.</li>
+        <li><strong>C’è apertura verso una gestione più strutturata</strong>L’interesse verso una demo mostra la volontà di capire se un sistema verticale può aiutare subito il lavoro quotidiano, senza aggiungere un ulteriore strumento scollegato.</li>
+      </ul>
+    </section>
+
+    <section class="report-card">
+      <h2 class="report-section-title">Dove il metodo attuale rischia di diventare fragile</h2>
+      <ul class="report-list">
+        <li><strong>Frammentazione molto elevata degli strumenti</strong>Dalle risposte emergono cinque ambienti diversi: Excel, email, cartelle condivise, Drive o cloud generici e servizi come WeTransfer. Sono strumenti eterogenei: alcuni servono per lavorare manualmente sui dati, altri per archiviare o trasferire file, altri ancora per comunicare. Il rischio è che lo stato reale di una pratica debba essere ricostruito ogni volta cercando informazioni in più punti.</li>
+        <li><strong>Documenti, versioni e file aggiornati sotto pressione</strong>Cercare documenti, versioni corrette e file aggiornati è stato indicato come uno dei problemi principali. Con molti strumenti in uso, può diventare difficile capire quale documento sia valido, dove sia stato salvato e a quale fase del bando sia collegato.</li>
+        <li><strong>Scadenze e integrazioni vissute con ansia operativa</strong>La risposta sulla sicurezza è molto chiara: “viviamo spesso con l’ansia di dimenticare qualcosa”. Questo segnala che il controllo delle scadenze non è ancora sufficientemente centralizzato e che il team rischia di lavorare con verifiche ripetute, promemoria sparsi e forte pressione nei momenti critici.</li>
+      </ul>
+    </section>
+
+    <section class="report-card">
+      <h2 class="report-section-title">Cosa può succedere se le pratiche aumentano</h2>
+      <p>Alla domanda su cosa accadrebbe con un aumento del 30–50% delle pratiche, la risposta è stata: <strong>“Dovremmo rifiutare parte delle opportunità”</strong>.</p>
+      <p>Questo indica che il limite percepito non è solo commerciale, ma operativo. Se ogni nuova pratica porta con sé più documenti da cercare, più file da aggiornare, più scadenze da ricordare e più comunicazioni da ricostruire, la crescita può trasformarsi rapidamente in sovraccarico.</p>
+      <p>Il rischio è dover scegliere tra accettare nuove opportunità aumentando stress e controlli manuali, oppure rifiutare parte del lavoro per non compromettere qualità, tempi e controllo.</p>
+    </section>
+
+    <section class="report-card">
+      <h2 class="report-section-title">La priorità operativa</h2>
+      <p>La prima area da migliorare è il <strong>controllo delle scadenze</strong>. È una priorità coerente con il risultato del radar e con il livello di ansia dichiarato nella gestione di documenti, integrazioni e scadenze.</p>
+      <ul class="report-list">
+        <li><strong>Centralizzare scadenze, integrazioni e attività operative</strong>Ogni scadenza dovrebbe essere collegata alla pratica, alla fase del bando e alle operazioni da completare, così il team non deve ricostruire manualmente cosa va fatto e quando.</li>
+        <li><strong>Collegare le scadenze ai documenti necessari</strong>Il controllo diventa più solido quando una scadenza non è solo una data, ma è connessa ai documenti richiesti, allo stato della pratica e alle responsabilità operative.</li>
+        <li><strong>Ridurre la dipendenza dalla memoria individuale</strong>Il sistema dovrebbe rendere visibile ciò che è urgente, ciò che manca e ciò che richiede attenzione, riducendo la necessità di controllare più volte per sicurezza.</li>
+      </ul>
+    </section>
+
+    <section class="report-card-highlight">
+      <h2 class="report-section-title">Come BandoPro può aiutarti</h2>
+      <p>BandoPro nasce per aiutare studi e consulenti di finanza agevolata a trasformare la gestione delle pratiche da attività frammentata a processo organizzato. Nel tuo caso, il valore principale riguarda la possibilità di portare pratiche, documenti, scadenze e comunicazioni dentro un unico ambiente verticale pensato per i bandi.</p>
+      <ul class="report-list">
+        <li><strong>Ridurre la frammentazione tra strumenti diversi</strong>BandoPro porta in un unico ambiente ciò che oggi è distribuito tra Excel, email, cartelle condivise, cloud e servizi di trasferimento file.</li>
+        <li><strong>Organizzare le pratiche secondo le fasi reali del bando</strong>BandoPro permette di seguire ogni pratica con un flusso più chiaro, rendendo più semplice capire cosa è stato fatto, cosa manca e cosa richiede attenzione.</li>
+        <li><strong>Collegare documenti, scadenze e integrazioni</strong>BandoPro aiuta a mettere in relazione file, date, richieste e operazioni da completare, riducendo la necessità di ricostruire informazioni da più strumenti.</li>
+        <li><strong>Rendere più visibile ciò che è urgente</strong>BandoPro rende più semplice monitorare scadenze, integrazioni e attività operative, così il team lavora con maggiore controllo e meno dipendenza dalla memoria individuale.</li>
+        <li><strong>Aumentare la capacità operativa senza trasformare la crescita in sovraccarico</strong>BandoPro non sostituisce il metodo dello studio: lo rende più chiaro, condiviso e scalabile, così nuove opportunità possono essere valutate con maggiore controllo.</li>
+      </ul>
+    </section>
+
+    <section class="report-cta">
+      <h2 class="report-section-title">Il prossimo passo</h2>
+      <p>Il modo più utile per valutare BandoPro è vederlo applicato a casi concreti di gestione dei bandi, con esempi vicini al modo in cui lavora il tuo studio.</p>
+      <div class="report-buttons">
+        <a class="report-button-primary" href="https://bandopro.it/thank-you-bandopro/" target="_blank" rel="noopener">Guarda la video-demo</a>
+        <a class="report-button-secondary" href="https://calendly.com/bandopro/consulenza" target="_blank" rel="noopener">Parla con i nostri consulenti</a>
+      </div>
+      <p class="report-small-note">Nella demo puoi vedere BandoPro applicato a casi concreti di gestione di bandi, pratiche, documenti, scadenze e team.</p>
+    </section>
+  </main>
+</body>
+</html>
